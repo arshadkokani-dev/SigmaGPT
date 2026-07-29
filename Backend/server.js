@@ -2,7 +2,8 @@ import express from "express";
 import "dotenv/config";
 import cors from "cors";
 import mongoose from "mongoose";
-import routes from "./routes/chat.js";
+import chatroutes from "./routes/chat.js";
+import authroutes from "./routes/auth.js";
 
 const app = express();
 const port = 8080;
@@ -10,7 +11,8 @@ const port = 8080;
 // Middleware
 app.use(express.json());
 app.use(cors());
-app.use("/api", routes);
+app.use("/api", chatroutes);
+app.use("/api/auth", authroutes);
 
 // Start server
 app.listen(port, () => {

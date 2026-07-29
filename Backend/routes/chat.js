@@ -1,6 +1,7 @@
 import express from "express";
 import Thread from "../models/Thread.js";
 import getOpenAIAPIResponse from "../utils/openai.js";
+import authMiddleware from "../middleware/authmiddleware.js";
 
 const router = express.Router();
 
@@ -72,7 +73,8 @@ router.post("/check", (req,res) => {
     res.json(req.body);
 });
 
-router.post("/chat", async(req, res) => {
+router.post("/", authMiddleware, async(req, res) => {
+    const userId = req.user.userId;
     const {threadId, message} = req.body;
 
     if(!threadId || !message) {
