@@ -82,12 +82,13 @@ router.post("/", authMiddleware, async(req, res) => {
     }
 
     try {
-        let thread = await Thread.findOne({threadId});
+        let thread = await Thread.findOne({threadId, userId});
 
         if(!thread) {
             //create a new thread in Db
             thread = new Thread({
                 threadId,
+                userId,
                 title: message,
                 messages: [{role: "user", content: message}]
             });

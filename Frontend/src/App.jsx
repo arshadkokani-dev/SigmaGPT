@@ -1,3 +1,6 @@
+import {Routes, Route } from 'react-router-dom'
+import Login from './Login.jsx'
+import Signup from './Signup.jsx'
 import './App.css';
 import Sidebar from "./Sidebar.jsx";
 import ChatWindow from "./ChatWindow.jsx";
@@ -25,9 +28,22 @@ function App() {
   return (
     <div className='app'>
       <MyContext.Provider value={providerValues}>
-          <Sidebar></Sidebar>
-          <ChatWindow></ChatWindow>
-        </MyContext.Provider>
+  <Routes>
+    <Route
+      path="/"
+      element={
+        <>
+          <Sidebar />
+          <ChatWindow />
+        </>
+      }
+    />
+
+    <Route path="/login" element={<Login />} />
+
+    <Route path="/signup" element={<Signup />} />
+  </Routes>
+      </MyContext.Provider>
     </div>
   )
 }
