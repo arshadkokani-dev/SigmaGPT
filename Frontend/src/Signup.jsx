@@ -3,6 +3,18 @@ import { useState } from "react";
 function Signup() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const handleSignup = async () => {
+  const response = await fetch("http://localhost:8080/api/auth/signup", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ email, password }),
+  });
+
+  const data = await response.json();
+  console.log(data);
+};
 
   return (
     <div>
@@ -26,7 +38,7 @@ function Signup() {
 
       <br /><br />
 
-      <button>Signup</button>
+      <button onClick={handleSignup}>Signup</button>
     </div>
   );
 }

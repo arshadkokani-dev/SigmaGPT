@@ -4,7 +4,8 @@ function Login() {
     const [email,setEmail] = useState("");
     const [password,setPassword] = useState("");
     const handleLogin = async () => {
-        const response = await fetch("http://localhost:8080/api/auth/login", {
+        try{
+            const response = await fetch("http://localhost:8080/api/auth/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -13,8 +14,13 @@ function Login() {
         });
 
     const data = await response.json();
-    localStorage.setItem("token", data.token);
     console.log(data);
+    
+    localStorage.setItem("token", data.token);
+    } catch(err) {
+        console.log(err);
+    }
+    
     };
 
 
