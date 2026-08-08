@@ -1,8 +1,12 @@
-import { useState } from 'react'
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import "./Login.css";
 
 function Login() {
+    const navigate = useNavigate();
     const [email,setEmail] = useState("");
     const [password,setPassword] = useState("");
+    
     const handleLogin = async () => {
         try{
             const response = await fetch("http://localhost:8080/api/auth/login", {
@@ -14,9 +18,14 @@ function Login() {
         });
 
     const data = await response.json();
-    console.log(data);
-    
+
+    if(!response.ok) {
+        console.log(data);
+        return;
+    }
     localStorage.setItem("token", data.token);
+    console.log(data);
+    navigate("/");
     } catch(err) {
         console.log(err);
     }
@@ -25,17 +34,20 @@ function Login() {
 
 
     return (
-        <div>
-            <h1>Login</h1>
+        <div className= "auth-page">
+            <div className="auth-\card">
+            <h1>Welcome Back</h1>
+
+            <p>Login to continue to SigmaGPT</p>
+
             <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
 
             <br /><br/>
             <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
             <br /><br/>
             <button onClick={handleLogin}>Login</button>
-
-
+            </div>
         </div>
     )
 }
-export default Login
+export default Login;

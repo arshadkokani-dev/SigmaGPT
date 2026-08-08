@@ -14,10 +14,13 @@ function ChatWindow() {
         setNewChat(false);
 
         console.log("message ", prompt, " threadId ", currThreadId);
+
+        const tolken = localStorage.getItem("token");
         const options = {
             method: "POST",
             headers: {
-                "Content-Type": "application/json"
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${tolken}`
             },
             body: JSON.stringify({
                 message: prompt,

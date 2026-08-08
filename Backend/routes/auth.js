@@ -18,6 +18,7 @@ router.post("/signup", async (req,res) => {
     const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: "7d" });
     return res.status(201).json({message: "User created successfully", token});
     } catch(err) {
+        console.log(err);
         return res.status(500).json({error: "Failed to create user"});
     }
 });
@@ -36,6 +37,7 @@ router.post("/login", async (req,res) => {
         return res.status(200).json({message: "Login successful", token});
 
     } catch(err) {
+        console.log(err);
         return res.status(500).json({error: "Failed to login"});
     }
 });

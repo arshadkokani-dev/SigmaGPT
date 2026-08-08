@@ -1,6 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import "./Signup.css";
 
 function Signup() {
+  const navigate = useNavigate();
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const handleSignup = async () => {
@@ -9,16 +13,32 @@ function Signup() {
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify({ email, password }),
+    body: JSON.stringify({ name, email, password }),
   });
 
   const data = await response.json();
+  if (!response.ok) {
+    console.log(data);
+    return;
+  }
   console.log(data);
+  navigate("/login");
 };
 
   return (
-    <div>
-      <h1>Signup</h1>
+    <div className="auth-page">
+      <div className="auth-card">
+      <h1>Create your account</h1>
+
+      <p>Join SigmaGPT and get started</p>
+
+      <input
+        type="text"
+        placeholder="Name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+      <br /><br />
 
       <input
         type="email"
@@ -39,6 +59,7 @@ function Signup() {
       <br /><br />
 
       <button onClick={handleSignup}>Signup</button>
+      </div>
     </div>
   );
 }
