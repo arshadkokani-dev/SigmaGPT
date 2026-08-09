@@ -3,9 +3,10 @@
     color: #b4b4b4;
     height: 100vh;
     width: 320px;
+    flex-shrink: 0;
+
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
 }
 
 
@@ -40,7 +41,10 @@ button:hover {
 .history {
     margin: 10px;
     padding: 10px;
-    height: 100%;
+
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
 }
 
 .history li {

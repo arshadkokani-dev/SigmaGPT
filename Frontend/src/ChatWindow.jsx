@@ -2,7 +2,7 @@ import "./ChatWindow.css";
 import Chat from "./Chat.jsx";
 import { MyContext } from "./MyContext.jsx";
 import { useContext, useState, useEffect } from "react";
-import {ScaleLoader} from "react-spinners";
+import { ClimbingBoxLoader } from "react-spinners";
 
 function ChatWindow() {
     const {prompt, setPrompt, reply, setReply, currThreadId, setPrevChats, setNewChat} = useContext(MyContext);
@@ -77,12 +77,19 @@ function ChatWindow() {
                     <div className="dropDownItem"><i class="fa-solid fa-arrow-right-from-bracket"></i> Log out</div>
                 </div>
             }
+            
             <Chat></Chat>
-
-            <ScaleLoader color="#fff" loading={loading}>
-            </ScaleLoader>
             
             <div className="chatInput">
+
+            {loading && (<div className="loader">
+            <ClimbingBoxLoader color="#1c9ead" loading={loading} size={15}>
+            </ClimbingBoxLoader>
+            </div>
+            )}
+            
+            
+            
                 <div className="inputBox">
                     <input placeholder="Ask anything"
                         value={prompt}

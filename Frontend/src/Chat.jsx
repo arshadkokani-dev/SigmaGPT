@@ -32,7 +32,7 @@ function Chat() {
     }, [prevChats, reply])
 
     return (
-        <>
+        <div className="chatContainer">
             {newChat && <h1>Start a New Chat!</h1>}
             <div className="chats">
                 {
@@ -43,6 +43,7 @@ function Chat() {
                                 <p className="userMessage">{chat.content}</p> : 
                                 <ReactMarkdown rehypePlugins={[rehypeHighlight]}>{chat.content}</ReactMarkdown>
                             }
+
                         </div>
                     )
                 }
@@ -67,7 +68,7 @@ function Chat() {
                 }
 
             </div>
-        </>
+        </div>
     )
 }
 
