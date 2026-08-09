@@ -44,6 +44,7 @@ function Signup() {
         type="email"
         placeholder="Email"
         value={email}
+        autoComplete="email"
         onChange={(e) => setEmail(e.target.value)}
       />
 
@@ -53,6 +54,7 @@ function Signup() {
         type="password"
         placeholder="Password"
         value={password}
+        autoComplete="new-password"
         onChange={(e) => setPassword(e.target.value)}
       />
 

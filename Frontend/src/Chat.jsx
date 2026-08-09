@@ -33,7 +33,7 @@ function Chat() {
 
     return (
         <div className="chatContainer">
-            {newChat && <h1>Start a New Chat!</h1>}
+            {newChat && <h1>What shall we explore?</h1>}
             <div className="chats">
                 {
                     prevChats?.slice(0, -1).map((chat, idx) => 

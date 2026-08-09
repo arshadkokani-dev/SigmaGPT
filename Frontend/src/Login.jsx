@@ -40,10 +40,10 @@ function Login() {
 
             <p>Login to continue to SigmaGPT</p>
 
-            <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <input type="email" placeholder="Email" value={email} autoComplete="email" onChange={(e) => setEmail(e.target.value)} />
 
             <br /><br/>
-            <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <input type="password" placeholder="Password" value={password} autoComplete="current-password" onChange={(e) => setPassword(e.target.value)} />
             <br /><br/>
             <button onClick={handleLogin}>Login</button>
             </div>

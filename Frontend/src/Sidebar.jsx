@@ -6,6 +6,8 @@ import {v1 as uuidv1} from "uuid";
 function Sidebar() {
     const {allThreads, setAllThreads, currThreadId, setNewChat, setPrompt, setReply, setCurrThreadId, setPrevChats} = useContext(MyContext);
     
+    const token = localStorage.getItem("token");
+    
     const getAllThreads = async () => {
         try {
             const response = await fetch("http://localhost:8080/api/thread", {
