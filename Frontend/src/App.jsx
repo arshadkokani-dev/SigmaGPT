@@ -1,4 +1,4 @@
-import {Routes, Route } from 'react-router-dom'
+import {Routes, Route, Navigate } from 'react-router-dom'
 import Login from './Login.jsx'
 import Signup from './Signup.jsx'
 import './App.css';
@@ -7,6 +7,18 @@ import ChatWindow from "./ChatWindow.jsx";
 import {MyContext} from "./MyContext.jsx";
 import { useState } from 'react';
 import {v1 as uuidv1} from "uuid";
+
+function ProtectedRoute({ children }) {
+  const token = localStorage.getItem("token");
+
+  return token ? children : <Navigate to="/signup" replace />;
+}
+
+function AuthRoute({ children }) {
+  const token = localStorage.getItem("token");
+
+  return token ? <Navigate to="/" replace /> : children;
+} 
 
 function App() {
   const [prompt, setPrompt] = useState("");
@@ -30,18 +42,33 @@ function App() {
       <MyContext.Provider value={providerValues}>
   <Routes>
     <Route
-      path="/"
-      element={
-        <>
-          <Sidebar />
-          <ChatWindow />
-        </>
-      }
+  path="/"
+  element={
+    <ProtectedRoute>
+      <Sidebar />
+      <ChatWindow />
+    </ProtectedRoute>
+    }
     />
 
-    <Route path="/login" element={<Login />} />
+    <Route
+  path="/login"
+  element={
+    <AuthRoute>
+      <Login />
+    </AuthRoute>
+    }
+    />
 
-    <Route path="/signup" element={<Signup />} />
+    <Route
+  path="/signup"
+  element={
+    <AuthRoute>
+      <Signup />
+    </AuthRoute>
+    }
+    />
+
   </Routes>
       </MyContext.Provider>
     </div>

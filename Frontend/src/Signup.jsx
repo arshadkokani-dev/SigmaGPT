@@ -8,7 +8,7 @@ function Signup() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const handleSignup = async () => {
-  const response = await fetch("http://localhost:8080/api/auth/signup", {
+  const response = await fetch("https://sigmagpt-backend-u30q.onrender.com/api/auth/signup", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -18,9 +18,14 @@ function Signup() {
 
   const data = await response.json();
   if (!response.ok) {
+  if (response.status === 409) {
+    alert("User already exists. Please login.");
+    navigate("/login");
+  } else {
     console.log(data);
-    return;
   }
+  return;
+}
   console.log(data);
   navigate("/login");
 };
