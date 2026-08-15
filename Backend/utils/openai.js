@@ -8,7 +8,7 @@ const getOpenAIAPIResponse = async(message) => {
             "Authorization": `Bearer ${process.env.OPENAI_API_KEY}`
         },
         body: JSON.stringify({
-            model: "llama-3.3-70b-versatile",
+            model: "open/gpt-oss-120b",
             messages: [{
                 role: "user",
                 content: message
