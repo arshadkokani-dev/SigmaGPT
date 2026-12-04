@@ -123,3 +123,10 @@ input:focus {
     background-color: rgba(180, 180, 180, 0.1);
     border-radius: 6px;
 }
+
+@media (max-width: 768px) {
+    .navbar {
+        padding-top: 12px;
+        padding-left: 56px; /* leaves room for the hamburger button on the left */
+    }
+}
