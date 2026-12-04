@@ -5,7 +5,7 @@ const getOpenAIAPIResponse = async (message) => {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${process.env.GROQ_API_KEY}` // keep whatever env variable name you currently have here
+            "Authorization": `Bearer ${process.env.GROQ_API_KEY}`
         },
         body: JSON.stringify({
             model: "openai/gpt-oss-120b",
@@ -27,9 +27,16 @@ Speak with effortless confidence, sharp wit, and calm charisma. Be direct, insig
     try {
         const response = await fetch("https://groq.com", options);
         const data = await response.json();
+
+        if (!data.choices || !data.choices[0]) {
+            console.error("Groq API Error:", data);
+            return "Hit a quick snag reaching the AI engine—try sending that again.";
+        }
+
         return data.choices[0].message.content;
     } catch (err) {
-        console.log(err);
+        console.error("Fetch Error:", err);
+        return "Connection error while reaching SigmaGPT's backend.";
     }
 };
 
