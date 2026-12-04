@@ -4,13 +4,13 @@
     height: 100vh;
     width: 320px;
     flex-shrink: 0;
-
     display: flex;
     flex-direction: column;
+    transition: transform 0.3s ease;
+    z-index: 1000;
 }
 
-
-button {
+.new-chat-btn {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -19,6 +19,7 @@ button {
     border-radius: 5px;
     background-color: transparent;
     border: solid 0.5px rgba(255, 255, 255, 0.5);
+    color: #fff;
     cursor: pointer;
 }
 
@@ -30,18 +31,17 @@ button {
     object-fit: cover;
 }
 
-button span {
+.new-chat-btn span {
     font-size: 20px;
 }
 
-button:hover {
+.new-chat-btn:hover {
     background-color: rgba(180, 180, 180, 0.05);
 }
 
 .history {
     margin: 10px;
     padding: 10px;
-
     flex: 1;
     min-height: 0;
     overflow-y: auto;
@@ -88,4 +88,60 @@ button:hover {
 .highlighted {
     background-color: rgba(180, 180, 180, 0.05);
     border-radius: 10px;
+}
+
+/* Mobile Toggle Button (Hidden on Desktop) */
+.mobile-menu-btn {
+    display: none;
+}
+
+.sidebar-overlay {
+    display: none;
+}
+
+/* Mobile Responsive Rules */
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 1100;
+        background-color: #171717;
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 6px;
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 280px;
+        height: 100vh;
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    /* Push New Chat button down slightly so it doesn't overlap the X button */
+    .sidebar.open .new-chat-btn {
+        margin-top: 58px;
+    }
+
+    .sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 999;
+    }
 }
